@@ -4,10 +4,4 @@ def validate_email(email):
 
     name, domain = email.split("@")
 
-    if name == "" or domain == "":
-        return False
-
-    if "." not in domain:
-        return False
-
-    return True
+    return bool(name and domain and "." in domain)
